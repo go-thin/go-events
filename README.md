@@ -47,7 +47,7 @@ bus.SubscribeAll(func(env goevents.Envelope) error {
 errs := bus.Publish(UserCreated{ID: "u-123"})
 ```
 
-`Publish` calls all matching handlers synchronously and returns every error — it never stops on the first failure. A handler that panics is recovered and its panic becomes an error.
+`Publish` calls all matching handlers synchronously and returns every error, it never stops on the first failure. A handler that panics is recovered and its panic becomes an error.
 
 ### Unsubscribe
 
@@ -84,7 +84,7 @@ func New() Bus
 
 ## Design notes
 
-- **Sync dispatch** — handlers run in the goroutine that calls `Publish`.
-- **All errors collected** — `Publish` never short-circuits; every handler runs.
-- **Panic safe** — a panicking handler becomes an error, other handlers are unaffected.
-- **Interface-based** — pass `Bus` as a dependency; use a nil-noop stub in tests that don't care about events.
+- **Sync dispatch** - handlers run in the goroutine that calls `Publish`.
+- **All errors collected** - `Publish` never short-circuits; every handler runs.
+- **Panic safe** - a panicking handler becomes an error, other handlers are unaffected.
+- **Interface-based** - pass `Bus` as a dependency; use a nil-noop stub in tests that don't care about events.
